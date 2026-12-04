@@ -3,6 +3,7 @@ import {
   DAY_END,
   MAX_DURATION,
   MESSAGES,
+  durationTooLongMessage,
   type CheckForm,
   type CheckRequest,
   type CheckResult,
@@ -28,7 +29,9 @@ export function validateForm(form: CheckForm): ValidationOutcome {
   const start = Number(form.start);
   const duration = Number(form.duration);
 
-  if (duration <= 0 || duration > MAX_DURATION) return fail('INVALID_DURATION'); // AC2
+  if (duration <= 0) return fail('INVALID_DURATION'); // AC2
+  if (duration > MAX_DURATION) // AC2, AC6 (Issue #1)
+    return { ok: false, result: { available: false, reasonCode: 'INVALID_DURATION', message: durationTooLongMessage(duration) } };
   if (currentTime < 0 || currentTime > DAY_END || start < 0 || start + duration > DAY_END) return fail('OUT_OF_RANGE');
   if (start <= currentTime) return fail('PAST_START'); // AC1
 
