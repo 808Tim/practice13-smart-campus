@@ -46,3 +46,7 @@ export const MESSAGES: Record<ValidationCode | 'AVAILABLE', string> = {
   PAST_START: 'Start time must be after the current time.',
   AVAILABLE: 'The room is available for the requested time slot.',
 };
+
+/** Issue #1: specific feedback for a duration above the limit (reason code stays INVALID_DURATION). */
+export const durationTooLongMessage = (entered: number): string =>
+  `Duration is too long: ${entered} minutes requested, maximum is ${MAX_DURATION} minutes.`;
